@@ -1,0 +1,68 @@
+export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
+
+# PATH first so tools are available to the rest of the shell startup.
+if [ -f "$DOTFILES/zsh/path.zsh" ]; then
+  source "$DOTFILES/zsh/path.zsh"
+fi
+
+# Oh My Zsh
+export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
+ZSH_THEME=""
+
+plugins=(
+  git
+  docker
+  docker-compose
+  python
+  pip
+  sudo
+  colored-man-pages
+  command-not-found
+)
+
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+if [ -f "$DOTFILES/zsh/aliases.zsh" ]; then
+  source "$DOTFILES/zsh/aliases.zsh"
+fi
+
+case "$(uname -s)" in
+  Darwin)
+    [ -f "$DOTFILES/zsh/macos.zsh" ] && source "$DOTFILES/zsh/macos.zsh"
+    ;;
+  Linux)
+    [ -f "$DOTFILES/zsh/linux.zsh" ] && source "$DOTFILES/zsh/linux.zsh"
+    ;;
+esac
+
+export EDITOR="${EDITOR:-nano}"
+export VISUAL="${VISUAL:-nano}"
+
+# Go development
+export GOPATH="${GOPATH:-$HOME/go}"
+
+# Node development via nvm. Install nvm separately on each host.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  source "$NVM_DIR/nvm.sh"
+elif [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
+  source "/opt/homebrew/opt/nvm/nvm.sh"
+elif [ -s "/usr/local/opt/nvm/nvm.sh" ]; then
+  source "/usr/local/opt/nvm/nvm.sh"
+fi
+
+if [ -s "$NVM_DIR/bash_completion" ]; then
+  source "$NVM_DIR/bash_completion"
+elif [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ]; then
+  source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+elif [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ]; then
+  source "/usr/local/opt/nvm/etc/bash_completion.d/nvm"
+fi
+
+export GPG_TTY="$(tty)"
+
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
