@@ -2,7 +2,10 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DOTFILES="${DOTFILES:-$SCRIPT_DIR}"
+
+if [ -z "${DOTFILES:-}" ] || [ ! -f "$DOTFILES/zsh/zshrc" ]; then
+  DOTFILES="$SCRIPT_DIR"
+fi
 
 mkdir -p "$HOME/.config"
 mkdir -p "$HOME/.config/ghostty"

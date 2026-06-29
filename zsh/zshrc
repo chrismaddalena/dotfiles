@@ -1,4 +1,13 @@
-export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
+_zshrc_file="${${(%):-%N}:A}"
+_zshrc_dotfiles="${_zshrc_file:h:h}"
+
+if [ -z "${DOTFILES:-}" ] || [ ! -f "$DOTFILES/zsh/zshrc" ]; then
+  export DOTFILES="$_zshrc_dotfiles"
+else
+  export DOTFILES
+fi
+
+unset _zshrc_file _zshrc_dotfiles
 
 # PATH first so tools are available to the rest of the shell startup.
 if [ -f "$DOTFILES/zsh/path.zsh" ]; then
