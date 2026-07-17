@@ -1,8 +1,8 @@
 # Modern ls.
 if command -v eza >/dev/null 2>&1; then
-  alias ls='eza --icons'
-  alias ll='eza -lah --icons'
-  alias la='eza -a --icons'
+  alias ls='eza --icons=auto'
+  alias ll='eza -lah --icons=auto'
+  alias la='eza -a --icons=auto'
 else
   alias ll='ls -lah'
   alias la='ls -a'
