@@ -1,6 +1,7 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 12
 
-theme = Catppuccin Mocha
+theme = Atom One Light
+#theme = Catppuccin Mocha
 copy-on-select = clipboard
 term = xterm-256color
