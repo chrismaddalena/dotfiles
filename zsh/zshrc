@@ -46,6 +46,15 @@ case "$(uname -s)" in
     ;;
 esac
 
+# zsh-autosuggestions from Debian or Homebrew, if installed.
+if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+elif [ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+elif [ -f /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
 export EDITOR="${EDITOR:-nano}"
 export VISUAL="${VISUAL:-nano}"
 
@@ -70,8 +79,20 @@ elif [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ]; then
   source "/usr/local/opt/nvm/etc/bash_completion.d/nvm"
 fi
 
-export GPG_TTY="$(tty)"
+# GPG needs the terminal name; skip when stdin is not a TTY (ssh host cmd, cloud-init).
+if [ -t 0 ]; then
+  export GPG_TTY="$(tty)"
+fi
 
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
+fi
+
+# zsh-syntax-highlighting must be sourced near the end of zshrc.
+if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+elif [ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+elif [ -f /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
