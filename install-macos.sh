@@ -20,11 +20,13 @@ backup_if_exists() {
 
 backup_if_exists "$HOME/.zshrc"
 backup_if_exists "$HOME/.gitconfig"
+backup_if_exists "$HOME/.gitignore_global"
 backup_if_exists "$HOME/.config/starship.toml"
 backup_if_exists "$HOME/.config/ghostty/config"
 
 ln -sf "$DOTFILES/zsh/zshrc" "$HOME/.zshrc"
 ln -sf "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
+ln -sf "$DOTFILES/git/gitignore_global" "$HOME/.gitignore_global"
 ln -sf "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
 ln -sf "$DOTFILES/ghostty/config.macos.ghostty" "$HOME/.config/ghostty/config"
 
