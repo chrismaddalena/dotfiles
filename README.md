@@ -79,7 +79,7 @@ The Zsh setup includes:
 - Go paths through `GOPATH=$HOME/go` and `$GOPATH/bin`
 - nvm loading from `~/.nvm`, Apple Silicon Homebrew, or Intel Homebrew
 - Debian/macOS command differences for `bat`, `fd`, and `open`
-- `zsh-autosuggestions` and `zsh-syntax-highlighting` when installed via Debian packages or Homebrew
+- `zsh-autosuggestions` and `zsh-syntax-highlighting` when installed via Debian packages or Homebrew, including a custom `brew --prefix`
 
 Install external tools separately on each host, such as `zsh`, `oh-my-zsh`, `starship`, `ghostty`, `eza`, `bat`, `fd`, `go`, `node`, and `nvm`.
 
